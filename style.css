@@ -1,0 +1,214 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+
+nav {
+    height: 70px;
+    background: #020617;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border-bottom: 1px solid #1e293b;
+}
+
+nav .left {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+nav .right button {
+    background: #3b82f6;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+nav .right button:hover {
+    background: #2563eb;
+}
+
+
+.tasks {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    height: calc(100vh - 70px);
+}
+
+
+.task-column {
+    flex: 1;
+    background: #020617;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid #1e293b;
+    transition: 0.2s;
+}
+
+
+.task-column.hover-over {
+    background: #1e293b;
+    border: 1px dashed #3b82f6;
+}
+
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #94a3b8;
+}
+
+.heading .right {
+    background: #1e293b;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+
+.task {
+    background: #1e293b;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: grab;
+    transition: 0.2s;
+    border: 1px solid transparent;
+    position: relative;
+}
+
+.task:hover {
+    transform: translateY(-3px);
+    border: 1px solid #3b82f6;
+}
+
+
+.task h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.task p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+
+.task button {
+    position: absolute;
+    bottom: 5px;
+    right: 10px;
+    background: #ef4444;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.task button:hover {
+    background: #dc2626;
+}
+
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+
+.modal .bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+
+.modal-container {
+    position: relative;
+    background: #020617;
+    padding: 25px;
+    border-radius: 12px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 2;
+    border: 1px solid #1e293b;
+}
+
+
+.modal-container input,
+.modal-container textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #1e293b;
+    background: #1e293b;
+    color: white;
+    outline: none;
+}
+
+.modal-container textarea {
+    resize: none;
+    height: 80px;
+}
+
+
+.add-task-btn {
+    background: #22c55e;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-task-btn:hover {
+    background: #16a34a;
+}
+
+
+.task-column {
+    overflow-y: auto;
+}
+
+
+.task-column::-webkit-scrollbar {
+    width: 6px;
+}
+
+.task-column::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 10px;
+}
